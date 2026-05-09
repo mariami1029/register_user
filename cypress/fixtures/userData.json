@@ -1,0 +1,17 @@
+{
+  "name": "Mariami",
+  "email": "mariami29@gmail.com",
+  "password": "Mari2929",
+  "firstName": "Mariami",
+  "lastName": "Masurashvili",
+  "company": "QA Company",
+  "address1": "Tbilisi",
+  "address2": "Georgia",
+  "country": "Canada",
+  "state": "Tbilisi",
+  "city": "Tbilisi",
+  "zipcode": "0101",
+  "mobileNumber": "591097313",
+  "incorrectEmail": "wrong@gmail.com",
+  "incorrectPassword": "wrongpassword"
+}
