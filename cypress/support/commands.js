@@ -1,25 +1,33 @@
-// ***********************************************
-// This example commands.js shows you how to
-// create various custom commands and overwrite
-// existing commands.
-//
-// For more comprehensive examples of custom
-// commands please read more here:
-// https://on.cypress.io/custom-commands
-// ***********************************************
-//
-//
-// -- This is a parent command --
-// Cypress.Commands.add('login', (email, password) => { ... })
-//
-//
-// -- This is a child command --
-// Cypress.Commands.add('drag', { prevSubject: 'element'}, (subject, options) => { ... })
-//
-//
-// -- This is a dual command --
-// Cypress.Commands.add('dismiss', { prevSubject: 'optional'}, (subject, options) => { ... })
-//
-//
-// -- This will overwrite an existing command --
-// Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+Cypress.Commands.add('visitWebsite', () => {
+  cy.visit('https://automationexercise.com')
+})
+Cypress.Commands.add('clickSignupLogin', () => {
+  cy.contains('Signup / Login').click()
+})
+Cypress.Commands.add('registerUser', (user) => {
+cy.get('[data-qa="signup-name"]').type(user.name)
+cy.get('[data-qa="signup-email"]').type(user.email)
+cy.get('[data-qa="signup-button"]').click()
+cy.get('#id_gender1').should('be.visible').click()
+cy.get('[data-qa="password"]').type(user.password)
+cy.get('[data-qa="days"]').select('1')
+cy.get('[data-qa="months"]').select('January')
+cy.get('[data-qa="years"]').select('2000')
+cy.get('[data-qa="first_name"]').type(user.firstName)
+cy.get('[data-qa="last_name"]').type(user.lastName)
+cy.get('[data-qa="company"]').type(user.company)
+cy.get('[data-qa="address"]').type(user.address1)
+cy.get('[data-qa="address2"]').type(user.address2)
+cy.get('[data-qa="country"]').select(user.country)
+cy.get('[data-qa="state"]').type(user.state)
+cy.get('[data-qa="city"]').type(user.city)
+cy.get('[data-qa="zipcode"]').type(user.zipcode)
+cy.get('[data-qa="mobile_number"]').type(user.mobileNumber)
+cy.get('[data-qa="create-account"]').click()
+})
+Cypress.Commands.add('loginUser', (email, password) => {
+
+cy.get('[data-qa="login-email"]').type(email)
+cy.get('[data-qa="login-password"]').type(password)
+cy.get('[data-qa="login-button"]').click()
+})
